@@ -1,7 +1,8 @@
 # fdroiddata metadata for com.findyourself.app — prepared for the
 # F-Droid inclusion request (see store/fdroid-inclusion-request.md).
-# Asset licensing is resolved: the fdroid flavor ships only original
-# GPL artwork (see store/ASSET-AUDIT.md).
+# Block-screen artwork in the fdroid flavor is original GPL vector art.
+# Launcher icon was supplied and explicitly requested by the author;
+# its original licensing is unverified (see store/ASSET-AUDIT.md).
 Categories:
   - Security
 License: GPL-3.0-or-later
@@ -15,14 +16,14 @@ RepoType: git
 Repo: https://github.com/fahed4494/Find-your-self-
 
 Builds:
-  - versionName: 0.1.5
-    versionCode: 1006
-    commit: cba698331e0c5b8970bd116b0ffae3848bfc1c98
+  - versionName: 0.1.7
+    versionCode: 1008
+    commit: 5f41cea9cfaee76788198c5cb63d88873d85f1b1
     subdir: app
     gradle:
       - fdroid
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 0.1.5
-CurrentVersionCode: 1006
+CurrentVersion: 0.1.7
+CurrentVersionCode: 1008
