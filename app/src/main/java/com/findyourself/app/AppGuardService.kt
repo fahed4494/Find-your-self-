@@ -69,6 +69,7 @@ class AppGuardService : Service() {
         val strictLayer = store.isNightWindowActive() || eff.focusSessionActive ||
             limitReached
         if (!eff.blockApps) return
+        if (store.protectionMode == "pause" && !store.isStrictActive(System.currentTimeMillis()) && !strictLayer) return
         if (!store.appGuardEnabled && !strictLayer) return
         val guarded = if (strictLayer) {
             store.guardedPackages + Content.RISKY_APPS.map { it.first }
@@ -130,7 +131,7 @@ class AppGuardService : Service() {
         if (Build.VERSION.SDK_INT >= 26) {
             val channel = NotificationChannel(
                 CHANNEL_ID, "Find Your Self", NotificationManager.IMPORTANCE_LOW
-            ).apply { description = "حماية التطبيقات المختارة" }
+            ).apply { description = L10n.tr(this@AppGuardService, "حماية التطبيقات المختارة") }
             manager?.createNotificationChannel(channel)
         }
         val openIntent = PendingIntent.getActivity(
@@ -140,7 +141,7 @@ class AppGuardService : Service() {
         )
         val notification: Notification = Notification.Builder(this, CHANNEL_ID)
             .setContentTitle("Find Your Self")
-            .setContentText("الحماية تعمل على جهازك")
+            .setContentText(L10n.tr(this, "الحماية تعمل على جهازك"))
             .setSmallIcon(android.R.drawable.ic_lock_idle_lock)
             .setContentIntent(openIntent)
             .setOngoing(true)

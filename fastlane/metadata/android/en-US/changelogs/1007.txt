@@ -1,0 +1,1 @@
+Language switching now applies to the whole app (Arabic, English, Spanish, or system), with correct right-to-left/left-to-right layout. Pause mode now really pauses the shield. Many fixes from a full audit: navigation, strict mode, profiles, and text sizes.

@@ -12,10 +12,10 @@ import android.widget.Toast
  */
 class AdminReceiver : DeviceAdminReceiver() {
     override fun onEnabled(context: Context, intent: Intent) {
-        Toast.makeText(context, "الحماية مفعلة", Toast.LENGTH_SHORT).show()
+        L10n.toast(context, "الحماية مفعلة", Toast.LENGTH_SHORT)
     }
 
     override fun onDisabled(context: Context, intent: Intent) {
-        Toast.makeText(context, "تم إيقاف الحماية", Toast.LENGTH_SHORT).show()
+        L10n.toast(context, "تم إيقاف الحماية", Toast.LENGTH_SHORT)
     }
 }

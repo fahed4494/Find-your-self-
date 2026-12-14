@@ -1,0 +1,1 @@
+El cambio de idioma ahora se aplica a toda la aplicación (árabe, inglés, español o sistema), con la dirección correcta de la interfaz. El modo pausa ahora pausa el escudo de verdad. Muchas correcciones de una revisión completa: navegación, modo estricto, perfiles y tamaños de texto.

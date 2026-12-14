@@ -12,7 +12,7 @@ import java.util.Locale
  * All app state lives in private SharedPreferences on the device.
  * Personal blocklist items and the PIN are stored only as hashes.
  */
-class Store(context: Context) {
+class Store(private val context: Context) {
     private val prefs: SharedPreferences =
         context.getSharedPreferences("find_your_self", Context.MODE_PRIVATE)
 
@@ -192,7 +192,7 @@ class Store(context: Context) {
     /** Task completion counts for the last [days] days, oldest first. */
     fun taskHistory(days: Int): List<Pair<String, Int>> {
         val fmt = SimpleDateFormat("yyyy-MM-dd", Locale.US)
-        val labelFmt = SimpleDateFormat("EEE", Locale("ar"))
+        val labelFmt = SimpleDateFormat("EEE", L10n.locale(context))
         val taskIds = listOf("quran", "adhkar_morning", "adhkar_evening", "hadith")
         val cal = java.util.Calendar.getInstance()
         val result = mutableListOf<Pair<String, Int>>()

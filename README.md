@@ -16,7 +16,7 @@ The app appears under its real name, **Find Your Self**, by default. An
 optional launcher disguise (Calculator / Private / Notes / Files) can be
 enabled from Settings; it is off by default.
 
-## Features (0.1.5)
+## Features (0.1.6)
 
 - **Organized side drawer:** a hamburger button and edge-swipe open an
   RTL-aware drawer (right side in Arabic, left in English/Spanish) with a
@@ -77,9 +77,10 @@ enabled from Settings; it is off by default.
   including rich emerald-glass
   (white/gold, night/crescent, black/neon, Islamic arch, clean analytics),
   black/dark or white/light themes, and selectable accent colors.
-- **Languages:** Arabic, English, and Spanish for menus and navigation
-  (system/Arabic/English/Spanish selectable); religious content remains in
-  Arabic with its sources.
+- **Languages:** Arabic, English, and Spanish for the whole app
+  (system/Arabic/English/Spanish selectable in Settings, applied
+  immediately with correct RTL/LTR layout); religious content remains in
+  Arabic with translated labels and its sources.
 - **Refresh-rate aware UI:** animation follows the display's vsync and the
   app requests the highest refresh-rate mode at the current resolution
   (60/90/120 Hz or higher), respecting system and battery settings. Current

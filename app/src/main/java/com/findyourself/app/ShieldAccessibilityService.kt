@@ -73,6 +73,10 @@ class ShieldAccessibilityService : AccessibilityService() {
             return
         }
         if (pkg !in WATCHED_PACKAGES) return
+        // Segmented "Pause" really pauses the shield (strict mode overrides).
+        if (store.protectionMode == "pause" &&
+            !store.isStrictActive(System.currentTimeMillis()) &&
+            !Profiles.effective(store).focusSessionActive) return
 
         val now = SystemClock.elapsedRealtime()
         if (now - lastBlockMs < BLOCK_COOLDOWN_MS) return
@@ -323,12 +327,12 @@ class ShieldAccessibilityService : AccessibilityService() {
         store.dnsAutoStatus = if (success) "done" else "failed"
         dnsSaveClickedAtMs = 0L
         dnsScrollAttempts = 0
-        Toast.makeText(
+        L10n.toast(
             this,
             if (success) "تم تفعيل حظر المواقع تلقائيًا ✓"
             else "تعذّر الإعداد التلقائي — افتح التطبيق وحاول مرة أخرى",
             Toast.LENGTH_LONG
-        ).show()
+        )
         // Return to the app so the setup flow can continue/finish.
         val intent = Intent(this, MainActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)

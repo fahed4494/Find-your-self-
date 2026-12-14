@@ -31,7 +31,7 @@ class PinActivity : Activity() {
             gravity = Gravity.CENTER
         })
         column.addView(TextView(this).apply {
-            text = "أدخل الرمز"
+            text = L10n.tr(this@PinActivity, "أدخل الرمز")
             textSize = 20f
             setTextColor(0xFFFFFFFF.toInt())
             gravity = Gravity.CENTER
@@ -46,7 +46,7 @@ class PinActivity : Activity() {
         }
         column.addView(input)
         column.addView(Button(this).apply {
-            text = "فتح"
+            text = L10n.tr(this@PinActivity, "فتح")
             setOnClickListener {
                 if (store.verifyPin(input.text.toString())) {
                     startActivity(
@@ -56,10 +56,11 @@ class PinActivity : Activity() {
                     finish()
                 } else {
                     input.text.clear()
-                    Toast.makeText(this@PinActivity, "رمز غير صحيح", Toast.LENGTH_SHORT).show()
+                    L10n.toast(this@PinActivity, "رمز غير صحيح", Toast.LENGTH_SHORT)
                 }
             }
         })
+        column.layoutDirection = if (L10n.isRtl(this)) android.view.View.LAYOUT_DIRECTION_RTL else android.view.View.LAYOUT_DIRECTION_LTR
         setContentView(column)
     }
 

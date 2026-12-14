@@ -283,6 +283,13 @@ class MainActivity : Activity() {
             in SETTINGS_SUBS -> renderSettings(section.removePrefix("settings_"))
             else -> renderHome()
         }
+        // Whole-app language: translate shell + content + drawer at once.
+        window.decorView.let { L10n.applyTree(it) }
+        // Drawer must slide from the start edge for the chosen language.
+        (drawerPanel?.layoutParams as? android.widget.FrameLayout.LayoutParams)?.let {
+            it.gravity = if (isRtl()) Gravity.RIGHT else Gravity.LEFT
+            drawerPanel?.layoutParams = it
+        }
     }
 
     // ---------- Home ----------
@@ -306,7 +313,7 @@ class MainActivity : Activity() {
                 gravity = Gravity.CENTER_HORIZONTAL
             }
         })
-        val startText = SimpleDateFormat("d MMMM yyyy، h:mm a", Locale("ar"))
+        val startText = SimpleDateFormat("d MMMM yyyy, h:mm a", L10n.locale(this))
             .format(Date(store.streakStartMs))
         hero.addView(Ui.body(this,
             "بدأت في $startText  •  مجموع أيامك النظيفة: $total  •  أفضل سلسلة: $best",
@@ -388,16 +395,16 @@ class MainActivity : Activity() {
                         "timer" -> section = SECTION_URGE
                         "pause" -> {
                             if (strictActive) {
-                                Toast.makeText(this@MainActivity,
-                                    "لا يمكن الإيقاف أثناء الوضع الصارم", Toast.LENGTH_LONG).show()
+                                L10n.toast(this@MainActivity,
+                                    "لا يمكن الإيقاف أثناء الوضع الصارم", Toast.LENGTH_LONG)
                                 return@setOnClickListener
                             }
                             store.protectionMode = "pause"
-                            if (!store.nightGuardEnabled) {
+                            if (!store.nightGuardEnabled && store.focusUntilMs <= System.currentTimeMillis()) {
                                 try { AppGuardService.stop(this@MainActivity) } catch (_: Exception) { }
                             }
-                            Toast.makeText(this@MainActivity,
-                                "الحماية متوقفة مؤقتًا — اضغط حظر لإعادة تفعيلها", Toast.LENGTH_LONG).show()
+                            L10n.toast(this@MainActivity,
+                                "الحماية متوقفة مؤقتًا — اضغط حظر لإعادة تفعيلها", Toast.LENGTH_LONG)
                         }
                         else -> {
                             store.protectionMode = "block"
@@ -405,8 +412,8 @@ class MainActivity : Activity() {
                                 try { AppGuardService.start(this@MainActivity) } catch (_: Exception) { }
                             }
                             if (!accessibilityEnabled()) {
-                                Toast.makeText(this@MainActivity,
-                                    "فعّل الحماية ليبدأ حظر الريلز والكلمات", Toast.LENGTH_LONG).show()
+                                L10n.toast(this@MainActivity,
+                                    "فعّل الحماية ليبدأ حظر الريلز والكلمات", Toast.LENGTH_LONG)
                                 section = SECTION_PROTECT
                             }
                         }
@@ -491,8 +498,8 @@ class MainActivity : Activity() {
                         if (checked) store.guardedPackages + pkg else store.guardedPackages - pkg
                     if (checked && !store.appGuardEnabled) {
                         section = SECTION_PROTECT
-                        Toast.makeText(this@MainActivity,
-                            "فعّل حارس التطبيقات من هنا ليبدأ الحظر", Toast.LENGTH_LONG).show()
+                        L10n.toast(this@MainActivity,
+                            "فعّل حارس التطبيقات من هنا ليبدأ الحظر", Toast.LENGTH_LONG)
                     }
                     if (store.appGuardEnabled) {
                         try { AppGuardService.start(this@MainActivity) } catch (_: Exception) { }
@@ -616,14 +623,14 @@ class MainActivity : Activity() {
         ))
         relapse.addView(Ui.ghostButton(this, "تسجيل تعثر وبدء من جديد") {
             AlertDialog.Builder(this)
-                .setTitle("بدء من جديد؟")
-                .setMessage("سيتصفر العداد الحالي فقط. مجموع أيامك النظيفة وشهاداتك لن تضيع.")
-                .setPositiveButton("نعم، أبدأ من جديد") { _, _ ->
+                .setTitle(L10n.tr(this, "بدء من جديد؟"))
+                .setMessage(L10n.tr(this, "سيتصفر العداد الحالي فقط. مجموع أيامك النظيفة وشهاداتك لن تضيع."))
+                .setPositiveButton(L10n.tr(this, "نعم، أبدأ من جديد")) { _, _ ->
                     store.recordRelapseWithHistory(System.currentTimeMillis())
-                    Toast.makeText(this, "بداية جديدة. أنت أقوى مما تظن.", Toast.LENGTH_LONG).show()
+                    L10n.toast(this, "بداية جديدة. أنت أقوى مما تظن.", Toast.LENGTH_LONG)
                     render()
                 }
-                .setNegativeButton("إلغاء", null)
+                .setNegativeButton(L10n.tr(this, "إلغاء"), null)
                 .show()
         })
         content.addView(relapse)
@@ -742,7 +749,7 @@ class MainActivity : Activity() {
         val view = urgeTimerView ?: return
         if (remaining <= 0) {
             view.text = "00:00"
-            Toast.makeText(this, "أحسنت. مرّت الموجة وأنت ثابت.", Toast.LENGTH_LONG).show()
+            L10n.toast(this, "أحسنت. مرّت الموجة وأنت ثابت.", Toast.LENGTH_LONG)
             return
         }
         val totalSec = (remaining / 1000).toInt()
@@ -754,7 +761,7 @@ class MainActivity : Activity() {
     private fun renderProtection(only: String) {
         val now = System.currentTimeMillis()
         val strict = store.isStrictActive(now)
-        subHeader(sectionTitle(section), SECTION_PROTECT)
+        subHeader(sectionTitle(section), if (section == "settings_permissions") SECTION_SETTINGS else SECTION_PROTECT)
 
         // Status / diagnostics
         val status = Ui.card(this)
@@ -856,7 +863,7 @@ class MainActivity : Activity() {
                 14f))
             guard.addView(Ui.ghostButton(this, "منح إذن الوصول لبيانات الاستخدام") {
                 try { startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }
-                catch (_: Exception) { Toast.makeText(this, "افتح الإعدادات ← الوصول الخاص ← الوصول لبيانات الاستخدام", Toast.LENGTH_LONG).show() }
+                catch (_: Exception) { L10n.toast(this, "افتح الإعدادات ← الوصول الخاص ← الوصول لبيانات الاستخدام", Toast.LENGTH_LONG) }
             })
             guard.addView(Ui.ghostButton(this, "منح إذن الظهور فوق التطبيقات") {
                 try {
@@ -889,7 +896,7 @@ class MainActivity : Activity() {
             }
             guard.addView(toggleRow("تفعيل حارس التطبيقات", store.appGuardEnabled, enabled = !strict) { on ->
                 if (on && (!usageAccessGranted() || !overlayGranted())) {
-                    Toast.makeText(this, "امنح الإذنين أولًا من الزرين بالأعلى", Toast.LENGTH_LONG).show()
+                    L10n.toast(this, "امنح الإذنين أولًا من الزرين بالأعلى", Toast.LENGTH_LONG)
                     render()
                     return@toggleRow
                 }
@@ -937,7 +944,7 @@ class MainActivity : Activity() {
         night.addView(nightRow)
         night.addView(toggleRow("تفعيل حماية الليل", store.nightGuardEnabled, enabled = !strict) { on ->
             if (on && (!usageAccessGranted() || !overlayGranted())) {
-                Toast.makeText(this, "حماية الليل تحتاج إذني حارس التطبيقات أولًا", Toast.LENGTH_LONG).show()
+                L10n.toast(this, "حماية الليل تحتاج إذني حارس التطبيقات أولًا", Toast.LENGTH_LONG)
                 render()
                 return@toggleRow
             }
@@ -966,11 +973,11 @@ class MainActivity : Activity() {
             promptText("إضافة للحظر", "") { item ->
                 if (item.isBlank()) return@promptText
                 val added = store.addPersonalItem(item)
-                Toast.makeText(
+                L10n.toast(
                     this,
                     if (added) "تمت الإضافة إلى الحظر" else "موجودة أصلًا أو غير صالحة",
                     Toast.LENGTH_SHORT
-                ).show()
+                )
                 render()
             }
         })
@@ -978,25 +985,25 @@ class MainActivity : Activity() {
             promptText("اكتب كلمة أو موقعًا للاختبار", "") { item ->
                 if (item.isBlank()) return@promptText
                 val blocked = Blocklist.isBlocked(item, store.personalHashes)
-                Toast.makeText(
+                L10n.toast(
                     this,
                     if (blocked) "🚫 محظور" else "غير محظور",
                     Toast.LENGTH_LONG
-                ).show()
+                )
             }
         })
         blind.addView(Ui.ghostButton(this, "حذف عنصر (بإعادة كتابته)") {
             if (strict) {
-                Toast.makeText(this, "لا يمكن التخفيف أثناء الوضع الصارم", Toast.LENGTH_LONG).show()
+                L10n.toast(this, "لا يمكن التخفيف أثناء الوضع الصارم", Toast.LENGTH_LONG)
                 return@ghostButton
             }
             promptText("أعد كتابة العنصر لحذفه", "") { item ->
                 val removed = store.removePersonalItem(item)
-                Toast.makeText(
+                L10n.toast(
                     this,
                     if (removed) "تم الحذف" else "هذا العنصر ليس في قائمتك الشخصية",
                     Toast.LENGTH_SHORT
-                ).show()
+                )
                 render()
             }
         })
@@ -1036,8 +1043,8 @@ class MainActivity : Activity() {
                 methodRow?.addView(Ui.chip(this, label,
                     store.strictUnlockMethod == method, accent) {
                     if (method == "pin" && !store.pinEnabled) {
-                        Toast.makeText(this,
-                            "عيّن رقمًا سريًا أولًا من الإعدادات", Toast.LENGTH_LONG).show()
+                        L10n.toast(this,
+                            "عيّن رقمًا سريًا أولًا من الإعدادات", Toast.LENGTH_LONG)
                     } else {
                         store.strictUnlockMethod = method
                         render()
@@ -1054,12 +1061,12 @@ class MainActivity : Activity() {
             durations.forEach { (label, ms) ->
                 row.addView(Ui.chip(this, label, false, accent) {
                     AlertDialog.Builder(this)
-                        .setTitle("تفعيل الوضع الصارم ($label)؟")
-                        .setMessage("لن تستطيع إيقاف الحماية أو تخفيفها حتى انتهاء المدة.")
-                        .setPositiveButton("تفعيل") { _, _ ->
+                        .setTitle(L10n.tr(this, "تفعيل الوضع الصارم ($label)؟"))
+                        .setMessage(L10n.tr(this, "لن تستطيع إيقاف الحماية أو تخفيفها حتى انتهاء المدة."))
+                        .setPositiveButton(L10n.tr(this, "تفعيل")) { _, _ ->
                             activateStrict(ms)
                         }
-                        .setNegativeButton("إلغاء", null)
+                        .setNegativeButton(L10n.tr(this, "إلغاء"), null)
                         .show()
                 })
             }
@@ -1074,7 +1081,7 @@ class MainActivity : Activity() {
                     )
                     putExtra(
                         DevicePolicyManager.EXTRA_ADD_EXPLANATION,
-                        "يساعد في حماية التطبيق من الإيقاف السريع."
+                        L10n.tr(this@MainActivity, "يساعد في حماية التطبيق من الإيقاف السريع.")
                     )
                 }
                 startActivity(intent)
@@ -1133,7 +1140,7 @@ class MainActivity : Activity() {
                         store.breakUntilMs = 0L
                         try { AppGuardService.start(this) } catch (_: Exception) { }
                         NotificationSilence.sync(this, store)
-                        Toast.makeText(this, "بدأت جلسة التركيز 🎯", Toast.LENGTH_SHORT).show()
+                        L10n.toast(this, "بدأت جلسة التركيز 🎯", Toast.LENGTH_SHORT)
                         render()
                     })
                 }
@@ -1145,9 +1152,9 @@ class MainActivity : Activity() {
                 try {
                     startActivity(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS))
                 } catch (_: Exception) {
-                    Toast.makeText(this,
+                    L10n.toast(this,
                         "الإعدادات ← الصوت ← عدم الإزعاج ← الوصول للتطبيقات",
-                        Toast.LENGTH_LONG).show()
+                        Toast.LENGTH_LONG)
                 }
             })
         }
@@ -1297,9 +1304,9 @@ class MainActivity : Activity() {
                     "كود الفتح: $code\nأعطه لشخص تثق به الآن؛ لن يظهر مرة أخرى. " +
                         "هو وحده يستطيع فتح الوضع الصارم قبل انتهائه.", 15f))
                 AlertDialog.Builder(this)
-                    .setTitle("كود صديقك المسؤول")
+                    .setTitle(L10n.tr(this, "كود صديقك المسؤول"))
                     .setView(layout)
-                    .setPositiveButton("حفظته عند صديقي") { _, _ -> render() }
+                    .setPositiveButton(L10n.tr(this, "حفظته عند صديقي")) { _, _ -> render() }
                     .setCancelable(false)
                     .show()
             }
@@ -1315,32 +1322,32 @@ class MainActivity : Activity() {
         when (store.strictUnlockMethod) {
             "pin" -> promptPin("أدخل الرقم السري لفتح الوضع الصارم") { pin ->
                 if (store.verifyPin(pin)) finishEarlyUnlock()
-                else Toast.makeText(this, "رقم غير صحيح", Toast.LENGTH_SHORT).show()
+                else L10n.toast(this, "رقم غير صحيح", Toast.LENGTH_SHORT)
             }
             "longtext" -> {
                 val phrase = StrictUnlock.longPhrase(store.strictUnlockSeed)
                 promptText("اكتب النص التالي حرفيًا:\n$phrase", "") { typed ->
                     if (typed.trim() == phrase) finishEarlyUnlock()
-                    else Toast.makeText(this, "النص غير مطابق — حاول مجددًا",
-                        Toast.LENGTH_LONG).show()
+                    else L10n.toast(this, "النص غير مطابق — حاول مجددًا",
+                        Toast.LENGTH_LONG)
                 }
             }
             "friend", "qr" -> promptText(
                 "أدخل كود الصديق المسؤول (المسح بالكاميرا قادم لاحقًا)", ""
             ) { code ->
                 if (StrictUnlock.verify(store, code)) finishEarlyUnlock()
-                else Toast.makeText(this, "الكود غير صحيح", Toast.LENGTH_SHORT).show()
+                else L10n.toast(this, "الكود غير صحيح", Toast.LENGTH_SHORT)
             }
-            else -> Toast.makeText(this,
+            else -> L10n.toast(this,
                 "طريقة الفتح هي المؤقت فقط — انتظر انتهاء المدة",
-                Toast.LENGTH_LONG).show()
+                Toast.LENGTH_LONG)
         }
     }
 
     private fun finishEarlyUnlock() {
         store.strictUntilMs = 0L
         store.strictUnlockHash = ""
-        Toast.makeText(this, "تم فتح الوضع الصارم", Toast.LENGTH_SHORT).show()
+        L10n.toast(this, "تم فتح الوضع الصارم", Toast.LENGTH_SHORT)
         render()
     }
 
@@ -1388,7 +1395,7 @@ class MainActivity : Activity() {
         }
         themeCard.addView(themeRow)
         themeCard.addView(Ui.body(this,
-            "أسلوب المظهر (الافتراضي: زمردي زجاجي):", 13f, Ui.MUTED))
+            "أسلوب المظهر (الافتراضي: أسود):", 13f, Ui.MUTED))
         var styleRow: LinearLayout? = null
         AppearanceStyle.ALL.forEachIndexed { index, style ->
             if (index % 3 == 0) {
@@ -1411,8 +1418,8 @@ class MainActivity : Activity() {
                     store.appearanceStyle = style.key
                     store.accentColor = style.accent
                     store.themeMode = if (style.dark) Ui.THEME_DARK else Ui.THEME_LIGHT
-                    Toast.makeText(this@MainActivity,
-                        "تم تطبيق أسلوب: ${style.labelAr}", Toast.LENGTH_SHORT).show()
+                    L10n.toast(this@MainActivity,
+                        "تم تطبيق أسلوب: ${style.labelAr}", Toast.LENGTH_SHORT)
                     render()
                 }
             }
@@ -1459,7 +1466,7 @@ class MainActivity : Activity() {
                 setOnClickListener {
                     performHapticFeedback(android.view.HapticFeedbackConstants.KEYBOARD_TAP)
                     store.blockImage = key
-                    Toast.makeText(this@MainActivity, "تم اختيار صورة شاشة الحظر", Toast.LENGTH_SHORT).show()
+                    L10n.toast(this@MainActivity, "تم اختيار صورة شاشة الحظر", Toast.LENGTH_SHORT)
                     render()
                 }
             })
@@ -1480,7 +1487,7 @@ class MainActivity : Activity() {
             }
             try { startActivityForResult(intent, REQUEST_CUSTOM_IMAGE) }
             catch (_: Exception) {
-                Toast.makeText(this, "لا يوجد تطبيق لاختيار الصور", Toast.LENGTH_LONG).show()
+                L10n.toast(this, "لا يوجد تطبيق لاختيار الصور", Toast.LENGTH_LONG)
             }
         })
         blockCard.addView(Ui.ghostButton(this, "معاينة شاشة الحظر") {
@@ -1499,12 +1506,12 @@ class MainActivity : Activity() {
         DisguiseManager.ALL.forEach { name ->
             disguiseRow.addView(Ui.chip(this, DisguiseManager.labelFor(name), store.disguise == name, accent) {
                 if (strict) {
-                    Toast.makeText(this, "لا يمكن التغيير أثناء الوضع الصارم", Toast.LENGTH_LONG).show()
+                    L10n.toast(this, "لا يمكن التغيير أثناء الوضع الصارم", Toast.LENGTH_LONG)
                     return@chip
                 }
                 DisguiseManager.switchTo(this, name)
                 store.disguise = name
-                Toast.makeText(this, "تم التغيير إلى ${DisguiseManager.labelFor(name)}", Toast.LENGTH_LONG).show()
+                L10n.toast(this, "تم التغيير إلى ${DisguiseManager.labelFor(name)}", Toast.LENGTH_LONG)
                 render()
             })
         }
@@ -1545,10 +1552,10 @@ class MainActivity : Activity() {
         pinCard.addView(Ui.ghostButton(this, if (store.pinEnabled) "تغيير الرمز" else "تعيين رمز") {
             promptPin("رمز جديد (٤ أرقام على الأقل)") { pin ->
                 if (pin.length < 4) {
-                    Toast.makeText(this, "الرمز قصير جدًا", Toast.LENGTH_SHORT).show()
+                    L10n.toast(this, "الرمز قصير جدًا", Toast.LENGTH_SHORT)
                 } else {
                     store.setPin(pin)
-                    Toast.makeText(this, "تم تعيين الرمز", Toast.LENGTH_SHORT).show()
+                    L10n.toast(this, "تم تعيين الرمز", Toast.LENGTH_SHORT)
                     render()
                 }
             }
@@ -1556,16 +1563,16 @@ class MainActivity : Activity() {
         if (store.pinEnabled) {
             pinCard.addView(Ui.ghostButton(this, "إلغاء القفل") {
                 if (strict) {
-                    Toast.makeText(this, "لا يمكن الإلغاء أثناء الوضع الصارم", Toast.LENGTH_LONG).show()
+                    L10n.toast(this, "لا يمكن الإلغاء أثناء الوضع الصارم", Toast.LENGTH_LONG)
                     return@ghostButton
                 }
                 promptPin("أدخل الرمز الحالي") { pin ->
                     if (store.verifyPin(pin)) {
                         store.clearPin()
-                        Toast.makeText(this, "تم إلغاء القفل", Toast.LENGTH_SHORT).show()
+                        L10n.toast(this, "تم إلغاء القفل", Toast.LENGTH_SHORT)
                         render()
                     } else {
-                        Toast.makeText(this, "رمز غير صحيح", Toast.LENGTH_SHORT).show()
+                        L10n.toast(this, "رمز غير صحيح", Toast.LENGTH_SHORT)
                     }
                 }
             })
@@ -1589,7 +1596,7 @@ class MainActivity : Activity() {
         about.addView(Ui.title(this, "عن التطبيق"))
         about.addView(Ui.body(
             this,
-            "Find Your Self — نسخة 0.1.5. يدعم العربية والإنجليزية والإسبانية حسب لغة الهاتف، " +
+            "Find Your Self — نسخة 0.1.6. يدعم العربية والإنجليزية والإسبانية حسب لغة الهاتف، " +
                 "ويعمل على Android 8 فأحدث، ويتكيف تلقائيًا مع معدل تحديث الشاشة حتى 120Hz فأعلى. " +
                 "كل البيانات والفحص على الجهاز؛ لا يوجد خادم ولا تتبع.",
             14f, Ui.MUTED
@@ -1676,7 +1683,7 @@ class MainActivity : Activity() {
         if (store.relapseHistoryMs.isNotEmpty()) {
             stats.addView(Ui.body(this,
                 "سجل التعثر: ${store.relapseHistoryMs.size} مرة — آخرها " +
-                    SimpleDateFormat("d MMMM yyyy", Locale("ar"))
+                    SimpleDateFormat("d MMMM yyyy", L10n.locale(this))
                         .format(Date(store.relapseHistoryMs.last())) +
                     ". القيام بعد التعثر انتصار.", 13f, Ui.MUTED))
         }
@@ -1693,11 +1700,11 @@ class MainActivity : Activity() {
                     set(java.util.Calendar.MILLISECOND, 0)
                 }
                 if (chosen.timeInMillis > System.currentTimeMillis()) {
-                    Toast.makeText(this, "لا يمكن اختيار وقت في المستقبل", Toast.LENGTH_LONG).show()
+                    L10n.toast(this, "لا يمكن اختيار وقت في المستقبل", Toast.LENGTH_LONG)
                 } else {
                     store.streakStartMs = chosen.timeInMillis
                     store.refreshBestStreak(System.currentTimeMillis())
-                    Toast.makeText(this, "تم ضبط بداية العدّاد", Toast.LENGTH_SHORT).show()
+                    L10n.toast(this, "تم ضبط بداية العدّاد", Toast.LENGTH_SHORT)
                     render()
                 }
             }, cal.get(java.util.Calendar.HOUR_OF_DAY),
@@ -1718,10 +1725,10 @@ class MainActivity : Activity() {
                 }
             }
             store.blockImage = "custom"
-            Toast.makeText(this, "تم تعيين صورتك لشاشة الحظر", Toast.LENGTH_LONG).show()
+            L10n.toast(this, "تم تعيين صورتك لشاشة الحظر", Toast.LENGTH_LONG)
             render()
         } catch (_: Exception) {
-            Toast.makeText(this, "تعذر قراءة الصورة", Toast.LENGTH_LONG).show()
+            L10n.toast(this, "تعذر قراءة الصورة", Toast.LENGTH_LONG)
         }
     }
 
@@ -1827,10 +1834,10 @@ class MainActivity : Activity() {
             setSelection(text.length)
         }
         AlertDialog.Builder(this)
-            .setTitle(title)
+            .setTitle(L10n.tr(this, title))
             .setView(input)
-            .setPositiveButton("حفظ") { _, _ -> onDone(input.text.toString().trim()) }
-            .setNegativeButton("إلغاء", null)
+            .setPositiveButton(L10n.tr(this, "حفظ")) { _, _ -> onDone(input.text.toString().trim()) }
+            .setNegativeButton(L10n.tr(this, "إلغاء"), null)
             .show()
     }
 
@@ -1840,10 +1847,10 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER
         }
         AlertDialog.Builder(this)
-            .setTitle(title)
+            .setTitle(L10n.tr(this, title))
             .setView(input)
-            .setPositiveButton("تأكيد") { _, _ -> onDone(input.text.toString()) }
-            .setNegativeButton("إلغاء", null)
+            .setPositiveButton(L10n.tr(this, "تأكيد")) { _, _ -> onDone(input.text.toString()) }
+            .setNegativeButton(L10n.tr(this, "إلغاء"), null)
             .show()
     }
 
@@ -1905,22 +1912,22 @@ class MainActivity : Activity() {
         try {
             when (step) {
                 ProtectionSetup.Step.ACCESSIBILITY -> {
-                    Toast.makeText(this,
+                    L10n.toast(this,
                         "فعّل خدمة «Find Your Self — الحماية» ثم ارجع للتطبيق",
-                        Toast.LENGTH_LONG).show()
+                        Toast.LENGTH_LONG)
                     startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
                 }
                 ProtectionSetup.Step.OVERLAY -> {
-                    Toast.makeText(this, "اسمح بالظهور فوق التطبيقات ثم ارجع",
-                        Toast.LENGTH_LONG).show()
+                    L10n.toast(this, "اسمح بالظهور فوق التطبيقات ثم ارجع",
+                        Toast.LENGTH_LONG)
                     startActivity(Intent(
                         Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
                         Uri.parse("package:$packageName")
                     ))
                 }
                 ProtectionSetup.Step.USAGE -> {
-                    Toast.makeText(this, "اسمح بالوصول لبيانات الاستخدام ثم ارجع",
-                        Toast.LENGTH_LONG).show()
+                    L10n.toast(this, "اسمح بالوصول لبيانات الاستخدام ثم ارجع",
+                        Toast.LENGTH_LONG)
                     startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
                 }
                 ProtectionSetup.Step.NOTIFICATIONS -> {
@@ -1935,8 +1942,8 @@ class MainActivity : Activity() {
                     }
                 }
                 ProtectionSetup.Step.DEVICE_ADMIN -> {
-                    Toast.makeText(this, "فعّل مسؤول الجهاز ثم ارجع",
-                        Toast.LENGTH_LONG).show()
+                    L10n.toast(this, "فعّل مسؤول الجهاز ثم ارجع",
+                        Toast.LENGTH_LONG)
                     startActivity(Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN).apply {
                         putExtra(
                             DevicePolicyManager.EXTRA_DEVICE_ADMIN,
@@ -1944,7 +1951,7 @@ class MainActivity : Activity() {
                         )
                         putExtra(
                             DevicePolicyManager.EXTRA_ADD_EXPLANATION,
-                            "يساعد في حماية التطبيق من الإيقاف السريع أثناء الوضع الصارم."
+                            L10n.tr(this@MainActivity, "يساعد في حماية التطبيق من الإيقاف السريع أثناء الوضع الصارم.")
                         )
                     })
                 }
@@ -1954,9 +1961,9 @@ class MainActivity : Activity() {
         } catch (_: Exception) {
             store.setupPendingStep = ""
             store.setupInProgress = false
-            Toast.makeText(this,
+            L10n.toast(this,
                 "تعذّر فتح شاشة النظام لهذه الخطوة — حاول مرة أخرى",
-                Toast.LENGTH_LONG).show()
+                Toast.LENGTH_LONG)
             render()
         }
     }
@@ -1965,9 +1972,9 @@ class MainActivity : Activity() {
         store.dnsAutoPending = true
         store.dnsAutoStatus = "pending"
         store.dnsAutoDeadlineMs = System.currentTimeMillis() + 90_000L
-        Toast.makeText(this,
+        L10n.toast(this,
             "سيضبط التطبيق حظر المواقع تلقائيًا الآن — اترك شاشة الإعدادات مفتوحة",
-            Toast.LENGTH_LONG).show()
+            Toast.LENGTH_LONG)
         var launched = false
         for (intent in ProtectionSetup.privateDnsSettingsIntents()) {
             try {
@@ -1983,8 +1990,8 @@ class MainActivity : Activity() {
             store.dnsAutoStatus = "failed"
             store.setupPendingStep = ""
             store.setupInProgress = false
-            Toast.makeText(this, "تعذّر فتح إعدادات الشبكة — حاول مرة أخرى",
-                Toast.LENGTH_LONG).show()
+            L10n.toast(this, "تعذّر فتح إعدادات الشبكة — حاول مرة أخرى",
+                Toast.LENGTH_LONG)
             render()
         }
     }
@@ -2008,9 +2015,9 @@ class MainActivity : Activity() {
                     store.dnsAutoPending = false
                     if (store.dnsAutoStatus == "pending") store.dnsAutoStatus = "failed"
                     store.setupInProgress = false
-                    Toast.makeText(this,
+                    L10n.toast(this,
                         "لم يكتمل الإعداد التلقائي — اضغط «تفعيل الحماية» للمحاولة مرة أخرى",
-                        Toast.LENGTH_LONG).show()
+                        Toast.LENGTH_LONG)
                 }
             }
             return
@@ -2022,15 +2029,15 @@ class MainActivity : Activity() {
             val skippable = step == ProtectionSetup.Step.DEVICE_ADMIN ||
                 step == ProtectionSetup.Step.NOTIFICATIONS
             val builder = AlertDialog.Builder(this)
-                .setTitle("لم تكتمل هذه الخطوة")
-                .setMessage(
+                .setTitle(L10n.tr(this, "لم تكتمل هذه الخطوة"))
+                .setMessage(L10n.tr(this,
                     "الحماية تحتاج هذه الموافقة من شاشة النظام. " +
                         "اضغط «حاول مرة أخرى» وسنفتحها لك من جديد."
-                )
-                .setPositiveButton("حاول مرة أخرى") { _, _ -> startProtectionSetup() }
-                .setNegativeButton("لاحقًا", null)
+                ))
+                .setPositiveButton(L10n.tr(this, "حاول مرة أخرى")) { _, _ -> startProtectionSetup() }
+                .setNegativeButton(L10n.tr(this, "لاحقًا"), null)
             if (skippable) {
-                builder.setNeutralButton("تخطي هذه الخطوة") { _, _ ->
+                builder.setNeutralButton(L10n.tr(this, "تخطي هذه الخطوة")) { _, _ ->
                     store.setupSkippedSteps = store.setupSkippedSteps + step.name
                     store.setupInProgress = true
                     advanceSetup()
@@ -2052,7 +2059,7 @@ class MainActivity : Activity() {
             try { AppGuardService.start(this) } catch (_: Exception) { }
         }
         section = SECTION_PROTECT
-        Toast.makeText(this, "تم تفعيل الحماية ✓", Toast.LENGTH_LONG).show()
+        L10n.toast(this, "تم تفعيل الحماية ✓", Toast.LENGTH_LONG)
         render()
     }
 
@@ -2069,7 +2076,7 @@ class MainActivity : Activity() {
     }
 
     private fun formatDateTime(ms: Long): String =
-        SimpleDateFormat("d MMMM yyyy، h:mm a", Locale("ar")).format(Date(ms))
+        SimpleDateFormat("d MMMM yyyy, h:mm a", L10n.locale(this)).format(Date(ms))
 
     private fun dp(v: Int): Int = Ui.dp(this, v)
 
@@ -2084,12 +2091,7 @@ class MainActivity : Activity() {
         fun subtitle(a: MainActivity) = a.t(subAr, subEn, subEs)
     }
 
-    private fun lang(): String = when (store.language) {
-        "ar", "en", "es" -> store.language
-        else -> when (java.util.Locale.getDefault().language) {
-            "en" -> "en"; "es" -> "es"; else -> "ar"
-        }
-    }
+    private fun lang(): String = L10n.resolve(store.language, Locale.getDefault().language)
 
     fun t(ar: String, en: String, es: String): String = when (lang()) {
         "en" -> en; "es" -> es; else -> ar
@@ -2316,6 +2318,7 @@ class MainActivity : Activity() {
             drawerOpen -> closeDrawer()
             section in PROTECT_SUBS || section in SETTINGS_SUBS ->
                 goTo(parentSection(section))
+            section == SECTION_ONBOARD -> goTo(SECTION_HOME)
             section == SECTION_WHY || section == SECTION_URGE ||
                 section == SECTION_TASKS || section == SECTION_PROGRESS ||
                 section == SECTION_PROTECT || section == SECTION_SETTINGS ->
@@ -2430,7 +2433,7 @@ class MainActivity : Activity() {
         val card = Ui.card(this)
         card.addView(Ui.title(this, t("لغة التطبيق", "App language", "Idioma de la app")))
         card.addView(Ui.body(this,
-            t("اختر لغة القوائم والتنقل. المحتوى الديني يبقى بالعربية مع مصادره.",
+            t("اختر لغة التطبيق. المحتوى الديني يبقى بالعربية مع مصادره.",
                 "Choose the language for menus and navigation. Religious content stays in Arabic with its sources.",
                 "Elige el idioma de menús y navegación. El contenido religioso permanece en árabe con sus fuentes."),
             13f, Ui.MUTED))

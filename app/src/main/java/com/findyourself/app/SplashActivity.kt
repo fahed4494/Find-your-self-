@@ -74,7 +74,7 @@ class SplashActivity : Activity() {
             setPadding(0, Ui.dp(this@SplashActivity, 14), 0, 0)
         })
         center.addView(TextView(this).apply {
-            text = "خطوة ثابتة كل يوم"
+            text = L10n.tr(this@SplashActivity, "خطوة ثابتة كل يوم")
             textSize = 13.5f
             setTextColor(Ui.MUTED)
             gravity = Gravity.CENTER

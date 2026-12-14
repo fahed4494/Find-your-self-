@@ -68,14 +68,14 @@ class BlockActivity : Activity() {
             setPadding(dp(32), dp(64), dp(32), dp(40))
         }
         column.addView(TextView(this).apply {
-            text = getString(R.string.block_title)
+            text = L10n.tr(this@BlockActivity, "توقّف لحظة")
             textSize = 30f
             setTextColor(Color.WHITE)
             gravity = Gravity.CENTER
             typeface = android.graphics.Typeface.DEFAULT_BOLD
         })
         column.addView(TextView(this).apply {
-            text = getString(R.string.block_message)
+            text = L10n.tr(this@BlockActivity, "هذه اللحظة عابرة، وأنت تستطيع تخطيها.\nلا شيء يستحق أن تدمر نفسك من أجله.")
             textSize = 19f
             setTextColor(0xFFF3E9C8.toInt())
             gravity = Gravity.CENTER
@@ -84,7 +84,7 @@ class BlockActivity : Activity() {
         })
         if (store.whyIStarted.isNotBlank()) {
             column.addView(TextView(this).apply {
-                text = "تذكّر: ${store.whyIStarted}"
+                text = L10n.tr(this@BlockActivity, "تذكّر:") + " " + store.whyIStarted
                 textSize = 16f
                 setTextColor(Color.WHITE)
                 gravity = Gravity.CENTER
@@ -93,7 +93,7 @@ class BlockActivity : Activity() {
             })
         }
         column.addView(Button(this).apply {
-            text = getString(R.string.block_task_button)
+            text = L10n.tr(this@BlockActivity, "ابدأ مهمة الآن")
             setOnClickListener {
                 startActivity(
                     Intent(this@BlockActivity, MainActivity::class.java)
@@ -104,7 +104,7 @@ class BlockActivity : Activity() {
             }
         })
         column.addView(Button(this).apply {
-            text = getString(R.string.block_home_button)
+            text = L10n.tr(this@BlockActivity, "العودة للرئيسية")
             setOnClickListener {
                 val home = Intent(Intent.ACTION_MAIN).apply {
                     addCategory(Intent.CATEGORY_HOME)
@@ -118,6 +118,7 @@ class BlockActivity : Activity() {
             column,
             FrameLayout.LayoutParams(-1, -2, Gravity.CENTER)
         )
+        root.layoutDirection = if (L10n.isRtl(this)) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
         setContentView(root)
     }
 

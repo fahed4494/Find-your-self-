@@ -167,7 +167,7 @@ class RingClockView(context: Context) : View(context) {
         subPaint.color = accent
         subPaint.typeface = Typeface.DEFAULT_BOLD
         subPaint.textSize = Ui.dp(context, 14).toFloat()
-        canvas.drawText("يومًا نظيفًا", cx, cy + Ui.dp(context, 36), subPaint)
+        canvas.drawText(L10n.tr(context, "يومًا نظيفًا"), cx, cy + Ui.dp(context, 36), subPaint)
 
         subPaint.color = mutedColor
         subPaint.typeface = Typeface.DEFAULT
@@ -179,7 +179,7 @@ class RingClockView(context: Context) : View(context) {
         val goal = nextMilestoneDays
         if (goal != null) {
             subPaint.textSize = Ui.dp(context, 14).toFloat()
-            canvas.drawText("الهدف: $goal يوم", cx, cy + Ui.dp(context, 60), subPaint)
+            canvas.drawText(L10n.tr(context, "الهدف: $goal يوم"), cx, cy + Ui.dp(context, 60), subPaint)
         }
     }
 }
