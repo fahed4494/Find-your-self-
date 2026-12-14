@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.FindYourSelf" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FAFAF7</item>
+        <item name="android:statusBarColor">#111111</item>
+        <item name="android:navigationBarColor">#111111</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+    <style name="Theme.FindYourSelf.Splash" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#07110D</item>
+        <item name="android:statusBarColor">#07110D</item>
+        <item name="android:navigationBarColor">#07110D</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>

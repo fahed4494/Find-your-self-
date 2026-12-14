@@ -1,0 +1,17 @@
+*.keystore
+*.jks
+signing.properties
+local.properties
+.gradle/
+build/
+app/build/
+
+# Non-free trademarked platform logos: local direct-build only, never publish
+app/src/full/assets/platform/
+# AI-generated block-screen images (licensing unclear): local direct
+# full/core builds only, never publish. The fdroid flavor ships
+# original GPL vector scenes (app/src/fdroid/res/drawable/block_*.xml)
+# under the same resource names instead.
+app/src/full/res/drawable-nodpi/
+*.aab
+*.apk

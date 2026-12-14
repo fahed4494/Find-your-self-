@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_service_label">Find Your Self — Protection</string>
+    <string name="accessibility_service_description">Optional service the user enables themselves to block pornographic content, Reels/Shorts sections, and keywords they chose to block, in browsers and social apps. All checks happen on-device; nothing is sent to any server.</string>
+    <string name="device_admin_description">Helps protect the app from being stopped quickly. Note: Device Admin alone cannot fully prevent uninstall or safe-mode bypass.</string>
+    <string name="block_message">This moment will pass, and you can get through it.\nNothing is worth destroying yourself for.</string>
+    <string name="block_title">Pause for a moment</string>
+    <string name="block_task_button">Start a task now</string>
+    <string name="block_home_button">Back to home</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_protection">Protection</string>
+    <string name="nav_focus">Focus</string>
+    <string name="nav_recovery">Recovery</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_open_menu">Open menu</string>
+</resources>

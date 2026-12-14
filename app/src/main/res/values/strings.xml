@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="disguise_calculator">Calculator</string>
+    <string name="disguise_findyourself">Find Your Self</string>
+    <string name="disguise_private">Private</string>
+    <string name="disguise_notes">Notes</string>
+    <string name="disguise_files">Files</string>
+    <string name="accessibility_service_label">Find Your Self — الحماية</string>
+    <string name="accessibility_service_description">خدمة اختيارية يفعّلها المستخدم بنفسه لحظر المحتوى الإباحي وأقسام الريلز والشورتس والكلمات المحظورة التي اختارها، في المتصفحات وتطبيقات التواصل. كل الفحص يتم على الجهاز ولا يُرسل أي شيء لأي خادم.</string>
+    <string name="device_admin_description">يساعد في حماية التطبيق من الإيقاف السريع. ملحوظة: مسؤول الجهاز وحده لا يمنع الحذف أو الوضع الآمن منعًا كاملًا.</string>
+    <string name="block_message">هذه اللحظة عابرة، وأنت تستطيع تخطيها.\nلا شيء يستحق أن تدمر نفسك من أجله.</string>
+    <string name="block_title">توقّف لحظة</string>
+    <string name="block_task_button">ابدأ مهمة الآن</string>
+    <string name="block_home_button">العودة للرئيسية</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_protection">الحماية</string>
+    <string name="nav_focus">التركيز</string>
+    <string name="nav_recovery">التعافي</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="nav_open_menu">فتح القائمة</string>
+</resources>

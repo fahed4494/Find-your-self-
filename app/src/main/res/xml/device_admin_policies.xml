@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No device policies are requested. Admin activation alone is used, so
+     the app cannot be uninstalled until the user deactivates the admin;
+     this supports strict mode. Device Admin alone cannot prevent
+     safe-mode bypass; that requires the future Device Owner phase. -->
+<device-admin xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-policies />
+</device-admin>

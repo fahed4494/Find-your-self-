@@ -1,0 +1,28 @@
+# fdroiddata metadata for com.findyourself.app — prepared for the
+# F-Droid inclusion request (see store/fdroid-inclusion-request.md).
+# Asset licensing is resolved: the fdroid flavor ships only original
+# GPL artwork (see store/ASSET-AUDIT.md).
+Categories:
+  - Security
+License: GPL-3.0-or-later
+AuthorName: Fahed
+SourceCode: https://github.com/fahed4494/Find-your-self-
+IssueTracker: https://github.com/fahed4494/Find-your-self-/issues
+
+AutoName: Find Your Self
+
+RepoType: git
+Repo: https://github.com/fahed4494/Find-your-self-
+
+Builds:
+  - versionName: 0.1.4
+    versionCode: 1005
+    commit: TODO_TAG_OR_COMMIT
+    subdir: app
+    gradle:
+      - fdroid
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 0.1.4
+CurrentVersionCode: 1005

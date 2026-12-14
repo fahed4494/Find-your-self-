@@ -1,0 +1,1 @@
+0.1.3: protection profiles, schedules and daily limits, focus sessions with take-a-break, usage insights, strict-mode unlock methods.

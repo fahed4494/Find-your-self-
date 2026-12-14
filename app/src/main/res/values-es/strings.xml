@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_service_label">Find Your Self — Protección</string>
+    <string name="accessibility_service_description">Servicio opcional que el propio usuario activa para bloquear contenido pornográfico, las secciones Reels/Shorts y las palabras que eligió bloquear, en navegadores y redes sociales. Todo se comprueba en el dispositivo; no se envía nada a ningún servidor.</string>
+    <string name="device_admin_description">Ayuda a proteger la app de una detención rápida. Nota: el administrador del dispositivo por sí solo no puede impedir por completo la desinstalación ni el modo seguro.</string>
+    <string name="block_message">Este momento pasará y puedes superarlo.\nNada vale la pena destruirte por ello.</string>
+    <string name="block_title">Pausa un momento</string>
+    <string name="block_task_button">Empezar una tarea ahora</string>
+    <string name="block_home_button">Volver al inicio</string>
+    <string name="nav_home">Inicio</string>
+    <string name="nav_protection">Protección</string>
+    <string name="nav_focus">Enfoque</string>
+    <string name="nav_recovery">Recuperación</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="nav_open_menu">Abrir menú</string>
+</resources>

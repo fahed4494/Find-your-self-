@@ -1,0 +1,1 @@
+0.1.4: menú lateral organizado con Protección, Enfoque, Recuperación y Ajustes; cada grupo abre su propia pantalla limpia, sin perder funciones.

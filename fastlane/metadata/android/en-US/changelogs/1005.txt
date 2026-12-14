@@ -1,0 +1,1 @@
+0.1.4: organized side drawer with Protection, Focus, Recovery and Settings groups; every settings group opens its own clean screen, no features removed.
