@@ -12,7 +12,7 @@ https://gitlab.com/fdroid/fdroiddata adding
 **Package:** com.findyourself.app
 **Source code:** https://github.com/fahed4494/Find-your-self-
 **License:** GPL-3.0-or-later
-**Version:** 0.1.4 (versionCode 1005), flavor `fdroid`, commit `16c0186ace6b30ef44122db875dac77be19bebb9`
+**Version:** 0.1.5 (versionCode 1006), flavor `fdroid`, commit `cba698331e0c5b8970bd116b0ffae3848bfc1c98`
 **Category:** Security
 
 Find Your Self is a free, open-source Android app for personal
