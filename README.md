@@ -1,201 +1,195 @@
-# Find Your Self — تطبيق الحماية والتعافي
+# Find Your Self
 
-تطبيق أندرويد شخصي لحظر المحتوى الإباحي ودعم التعافي: عداد أيام، مهام يومية،
-شهادات إنجاز، حظر الريلز والشورتس، قائمة حظر شخصية مخفية تمامًا، وتمويه اختياري
-للاسم والأيقونة من الإعدادات (الافتراضي: **Find Your Self** بدون تمويه).
+**Find Your Self** is a free, open-source Android app for personal protection
+and recovery. It blocks pornographic websites and content, helps you stay out
+of Reels/Shorts-style feeds, and supports recovery with a day counter, daily
+tasks, and milestone certificates.
 
-> التوزيع المخطط: **F-Droid** مجانًا كمفتوح المصدر — **ليس Google Play**.
-> لذلك لا توجد قيود تصميم بسبب سياسات المتجر؛ تبقى شروحات الصلاحيات وموافقة
-> المستخدم واضحة لأن أندرويد والثقة يتطلبان ذلك.
+- **Repository:** https://github.com/fahed4494/Find-your-self-
+- **License:** GPL-3.0-or-later (see [LICENSE](LICENSE))
+- **Distribution:** free via **F-Droid** (open source), so the Accessibility
+  version installs from an app store instead of an internet-sideloaded APK.
+  It is not distributed on Google Play.
+- **Privacy policy:** [PRIVACY.md](PRIVACY.md)
 
-An Android personal-protection and recovery app: streak counter, daily tasks,
-milestone certificates, Reels/Shorts blocking, a fully hidden personal
-blocklist, and optional launcher disguise from settings (default: **Find Your Self**, no disguise). Planned
-distribution is a direct APK via website/GitHub Releases, not Google Play.
+The app appears under its real name, **Find Your Self**, by default. An
+optional launcher disguise (Calculator / Private / Notes / Files) can be
+enabled from Settings; it is off by default.
 
-## ما يعمل في هذه النسخة (MVP)
+## Features (0.1.4)
 
-- **الاسم والتمويه:** يظهر افتراضيًا باسم **Find Your Self**، والتمويه اختياري من الإعدادات: Calculator / Private / Notes / Files (activity-aliases، واحد مفعّل دائمًا).
-- **العداد:** أيام السلسلة الحالية، مجموع الأيام النظيفة، أفضل سلسلة،
-  وشهادات عند 1/3/7/14/21/30/45/60/90/180/365 يوم. التعثر يصفّر السلسلة
-  الحالية فقط ولا يمحو المجموع أو الشهادات.
-- **المهام اليومية:** قرآن 15 أو 30 دقيقة، أذكار الصباح والمساء، حفظ حديث،
-  مع زر «هل أتممت؟» وحفظ حسب التاريخ.
-- **زر «رغبة الآن»:** مؤقت 10 دقائق وخطوات تهدئة فورية.
-- **شاشة حظر** برسمة مستوحاة من الجنة ورسالة مشجعة.
-- **قائمة شخصية عمياء:** إضافة كلمة/موقع دون عرض القائمة أبدًا (حتى بالرمز)،
-  يظهر العدد فقط، اختبار «محظور/غير محظور»، وحذف بإعادة كتابة العنصر.
-  العناصر محفوظة كـ hashes فقط، والقائمة الجاهزة أيضًا hashes ولا تُعرض.
-- **حظر المواقع دون VPN وتلقائيًا:** زر «تفعيل الحماية» يفتح شاشات
-  موافقة النظام واحدة تلو الأخرى، ثم يضبط Private DNS المفلتر تلقائيًا
-  عبر خدمة إمكانية الوصول دون نسخ أو لصق. لا تتأثر سرعة الإنترنت ولا
-  تظهر أيقونة VPN.
-- **درع إمكانية الوصول:** كشف الدخول إلى Reels/Shorts/تيك توك وفيسبوك Reels،
-  والكلمات المحظورة في المتصفحات وتيليجرام وتطبيقات التواصل (المطابقة على
-  المحتوى الظاهر، فتعمل حتى لو كان اسم البوت/المجموعة مضللًا)، ثم شاشة الحظر
-  والرجوع. البحث العادي يبقى متاحًا.
-- **قفل اختياري بالرمز**، **وضع صارم مؤقت** (لا تخفيف/إيقاف حتى الانتهاء)،
-  و**مسؤول جهاز** أساسي.
-- **واجهة عربية RTL** أساسًا (أبيض/أسود مع ألوان قابلة للاختيار)، وموارد
-  نصوص إنجليزية وإسبانية تتبع لغة الهاتف.
-- **معدل تحديث الشاشة:** الواجهة لا تُحصر في 60fps؛ الحركة مرتبطة بمزامنة
-  الشاشة (vsync) ويطلب التطبيق أعلى وضع تحديث متاح بنفس الدقة
-  (60/90/120Hz أو أعلى) مع احترام إعدادات الهاتف والبطارية. المعدل الحالي
-  والأقصى يظهران في «الحماية ← حالة الحماية». على Galaxy A52s يصل إلى 120Hz
-  عند تفعيله من إعدادات الهاتف.
-- لقطات الشاشة داخل التطبيق تعمل عاديًا. تثبيت/حذف التطبيقات الأخرى طبيعي،
-  وتطبيقات VPN غير محظورة.
+- **Organized side drawer:** a hamburger button and edge-swipe open an
+  RTL-aware drawer (right side in Arabic, left in English/Spanish) with a
+  header showing recovery days and protection status, and grouped sections:
+  Home; Protection (profiles, Reels/Shorts, keywords & websites, risky apps,
+  night protection); Focus (focus session, strict mode); Recovery (daily
+  tasks, progress & certificates, "Why did I start?", "Urge now"); and
+  Settings (appearance, language, block screen, lock & disguise, permissions,
+  privacy & help, about). Each group opens its own clean sub-screen — no long,
+  overflowing settings list. A bottom navigation bar remains for the five
+  main screens.
+- **Recovery counter:** current streak in days with live hours/minutes/seconds
+  in a clock-style ring, total clean days, best streak, and a settable start
+  date and time. Milestone certificates at 1, 3, 7, 14, 21, 30, 45, 60, 90,
+  180, and 365 days. A relapse resets only the current streak; total clean
+  days and earned certificates are kept.
+- **Daily tasks:** Qur'an reading (15 or 30 minutes), morning and evening
+  adhkar with counters, and memorizing a hadith, each with a "Did you complete
+  it?" button, saved by date.
+- **"Urge now" emergency flow:** a 10-minute timer with immediate calming
+  steps.
+- **Paradise-inspired block screen** with an encouraging message, several
+  selectable images, and an optional custom image from the gallery.
+- **Blind personal blocklist:** add a word or website without ever seeing the
+  list — not even after PIN authentication. Only a count is shown. You can
+  test whether an item is blocked, and remove an item by re-entering it
+  exactly. Items are stored only as hashes; the built-in list is also hashes
+  and is never displayed.
+- **Automatic website blocking without a VPN:** one "Activate protection"
+  button opens the required system approval screens one after another, then
+  configures filtered Private DNS automatically through the Accessibility
+  service — no copying or pasting a hostname. Internet speed is unaffected
+  and no VPN icon appears.
+- **Accessibility shield:** detects entry into Reels/Shorts (including
+  Facebook Reels), TikTok feeds, and blocked keywords in browsers, Telegram,
+  and social apps. Matching uses visible content, so it works even when a
+  bot/group/channel name is misleading. The block screen is shown and the app
+  navigates back. Normal search stays available; only pornographic keywords,
+  results, and sites are blocked.
+- **Protection profiles:** Always / Night / Study-Focus / Custom, each with a
+  daily schedule, a daily limit for risky apps, and independent toggles for
+  apps, websites, keywords, Reels/Shorts, and notification silencing.
+  Scheduled profiles only tighten protection, never loosen the baseline.
+- **Focus (Pomodoro) sessions** with a short break that relaxes only the
+  focus layer, plus on-device usage insights (screen time, app opens,
+  risky-app time) from Android usage stats.
+- **Notification silencing** through Do Not Disturb policy access — no
+  notification listener, and notification contents are never read.
+- **Strict mode:** a timed mode that cannot be loosened or stopped before it
+  expires, with a choice of unlock method (timer only, PIN, long random
+  phrase, friend/accountability code, or a QR card for a friend; manual code
+  entry works, camera scanning is planned). A tamper guard blocks attempts to
+  uninstall the app or change its permissions while strict mode is active.
+  Basic Device Admin support is included.
+- **Optional PIN app lock** and optional launcher disguise.
+- **Appearance:** rich emerald-glass design by default, with optional styles
+  (white/gold, night/crescent, black/neon, Islamic arch, clean analytics),
+  black/dark or white/light themes, and selectable accent colors.
+- **Languages:** Arabic, English, and Spanish for menus and navigation
+  (system/Arabic/English/Spanish selectable); religious content remains in
+  Arabic with its sources.
+- **Refresh-rate aware UI:** animation follows the display's vsync and the
+  app requests the highest refresh-rate mode at the current resolution
+  (60/90/120 Hz or higher), respecting system and battery settings. Current
+  and maximum rates are shown in the protection status.
+- Screenshots inside the app work normally. Installing or deleting other
+  apps is unaffected, and VPN apps are not blocked.
 
-## حدود صادقة لهذه النسخة
+## Honest limitations
 
-- **الوضع الصارم بأفضل جهد ممكن:** مسؤول الجهاز + إمكانية الوصول لا يمنعان
-  الحذف أو الوضع الآمن منعًا كاملًا. المنع على مستوى النظام يحتاج مرحلة
-  **Device Owner** لاحقًا (غالبًا تتطلب إعادة ضبط/إعدادًا خاصًا)، وحتى عندها
-  قد تبقى إعادة الضبط من Recovery ممكنة على أجهزة كثيرة.
-- كشف الريلز/الكلمات يعتمد على واجهات التطبيقات الحالية وقد يحتاج تحديث
-  قواعد عند تغييرها؛ وهو متحفظ لتجنب كسر الاستخدام العادي.
-- عند تشغيل VPN خارجي قد يتجاوز DNS الخاص به فلترة Private DNS، لكن درع
-  الكلمات/الريلز/تيليجرام يبقى عاملًا.
-- لا يوجد بعد كشف صور/فيديو بالذكاء الاصطناعي أو تغبيش داخل التطبيقات
-  (مرحلة لاحقة، أندرويد 11+ للقطات إمكانية الوصول).
-- لا خادم ولا تتبع ولا إذن INTERNET أصلًا؛ كل الفحص والبيانات على الجهاز.
+- **Strict mode is best-effort.** Accessibility + Device Admin cannot fully
+  prevent uninstallation or Safe Mode. System-level enforcement needs a
+  later **Device Owner** phase (usually requiring a reset or special
+  provisioning), and even then recovery factory reset may remain possible on
+  many devices.
+- Reels/keyword detection depends on the current interfaces of other apps
+  and may need rule updates when they change. Detection is conservative to
+  avoid breaking normal use.
+- An external VPN may override filtered Private DNS with its own DNS; the
+  keyword/Reels/Telegram shield keeps working.
+- On-device image/video detection and blurring inside social apps are not
+  included yet (planned; Accessibility screenshots require Android 11+).
+- No server, no tracking, and not even the INTERNET permission: all checking
+  and data stay on the device.
 
-## دعم الإصدارات | Support matrix
+## Support matrix
 
-| الميزة | الحد الأدنى | ملحوظة |
+| Feature | Minimum | Note |
 |---|---|---|
-| التطبيق كله | Android 8 (API 26) | `minSdk = 26` |
-| Private DNS المفلتر | Android 9 (API 28) | قبلها تظهر ملحوظة ويبقى الدرع عاملًا |
-| حالة Private DNS | Android 9 (API 28) | عبر LinkProperties |
-| درع إمكانية الوصول | Android 8 (API 26) | يفعّله المستخدم يدويًا |
-| معدل التحديث العالي | حسب الجهاز | طلب وضع الشاشة من API 23؛ 120Hz على A52s |
-| كشف الصور (لاحقًا) | Android 11 (API 30) | لقطات إمكانية الوصول |
-| Device Owner (لاحقًا) | حسب الجهاز | إعداد خاص/إعادة ضبط غالبًا |
+| Whole app | Android 8 (API 26) | `minSdk = 26` |
+| Filtered Private DNS | Android 9 (API 28) | Below that, a notice is shown and the shield still works |
+| Private DNS status | Android 9 (API 28) | Via LinkProperties |
+| Accessibility shield | Android 8 (API 26) | Enabled manually by the user |
+| High refresh rate | Device-dependent | Display-mode request from API 23; 120 Hz on Galaxy A52s |
+| Image detection (planned) | Android 11 (API 30) | Accessibility screenshots |
+| Device Owner (planned) | Device-dependent | Special provisioning / reset usually required |
 
-الهدف الأساسي للتجربة: Samsung Galaxy A52s على Android 14.
+Primary test target: Samsung Galaxy A52s on Android 14.
 
-## النسخة الأساسية: Full Shield (إمكانية الوصول)
+## Flavors
 
-المنتج الأساسي يعمل بخدمة **إمكانية الوصول**: حظر الريلز والشورتس
-والكلمات داخل التطبيقات، حماية الوضع الصارم من العبث، وضبط حظر
-المواقع (Private DNS المفلتر) تلقائيًا بعد ضغط «تفعيل الحماية»
-وموافقات النظام. توجد نسخة Core داخلية بلا إمكانية وصول لأغراض
-التطوير فقط؛ رقم إصدار Full أعلى (Core ‏+1000) فتُثبّت فوقها مع حفظ
-البيانات.
+- **`fdroid`** — the F-Droid build. It contains no trademarked platform logos
+  (original glyph badges instead) and no AI-generated block-screen images
+  (original GPL-3.0-or-later vector scenes). It builds standalone from this
+  public source.
+- **`full`** — the direct build with the author's chosen platform icons and
+  block-screen images. Those image files are local-only (git-ignored, never
+  published), so the full flavor does not build from a fresh clone without
+  them.
+- **`core`** — an internal development variant without the Accessibility
+  service.
 
-ملحوظة توزيع صادقة: Google Play Protect قد يحظر حظرًا كاملًا تثبيت
-التطبيقات المنزلة من الإنترنت التي تعلن إمكانية الوصول. صاحب التطبيق
-اختار أولوية هدف الحماية على هذا الحظر.
+Note on distribution: Google Play Protect hard-blocks internet-sideloaded
+APKs that declare an Accessibility service. That is why the Accessibility
+version is distributed through F-Droid instead of a direct download link.
 
-## التثبيت (APK مباشر) — Galaxy A52s / Android 14
+## Building from source
 
-النسخة المسلّمة **release موقعة بمفتاح خاص ثابت** (ليست debug)، بمخططات
-توقيع APK v2/v3. هذا يقلل تحذيرات مفتاح التطوير ويجعل التحديثات فوق بعضها
-سلسة، لكنه **لا يضمن** غياب كل التنبيهات: تنبيه «مصدر غير معروف» وPlay
-Protect وخطوة «الإعدادات المقيدة» لإمكانية الوصول تعتمد على مصدر التثبيت
-وحساسية الصلاحيات، ولا يستطيع أي توقيع ذاتي إلغاءها.
-
-1. نزّل ملف النسخة الأساسية (`FindYourSelf-0.1.2.apk`).
-2. افتحه. عند الطلب اسمح بالتثبيت من هذا المصدر:
-   الإعدادات ← التطبيقات ← (⋮) الوصول الخاص ← تثبيت تطبيقات غير معروفة ←
-   اختر المتصفح/مدير الملفات ← اسمح.
-3. إن ظهر تحذير Play Protect: «مزيد من التفاصيل» ← «التثبيت على أي حال»
-   (يظهر لأن التطبيق جديد وغير معروف لـGoogle بعد، لا لأن التوقيع ناقص).
-4. سيظهر التطبيق باسم **Find Your Self**. افتحه واضغط
-   **«تفعيل الحماية تلقائيًا»**: سيفتح شاشات موافقة النظام واحدة تلو
-   الأخرى (إمكانية الوصول، الظهور فوق التطبيقات، بيانات الاستخدام،
-   الإشعارات، مسؤول الجهاز)، ثم يضبط حظر المواقع تلقائيًا بنفسه دون
-   نسخ أو لصق. اترك شاشة إعدادات الشبكة مفتوحة حتى ينتهي الضبط
-   ويرجع بك للتطبيق.
-
-**التحديث:** ثبّت APK الأحدث فوق القديم مباشرة (نفس التوقيع يحفظ البيانات).
-لا تحذف التطبيق قبل التحديث حتى لا تضيع بيانات العداد والمهام.
-
-> ⚠️ **المفتاح الخاص وكلمة مروره يجب أن يُحفظا بنسخة احتياطية آمنة.**
-> فقدانهما يعني عدم القدرة على إصدار تحديثات تُثبّت فوق النسخة الحالية.
-> المفتاح محفوظ خارج المشروع ولا يُرفع لأي مكان.
-
-## البناء من المصدر
-
-المتطلبات: JDK 17، Android SDK (platform 34, build-tools 34)، Gradle 8.7.
+Requirements: JDK 17, Android SDK (platform 34, build-tools 34), Gradle 8.7.
 
 ```bash
 export JAVA_HOME=/path/to/jdk17
 export ANDROID_HOME=/path/to/android-sdk
-gradle :app:assembleFullRelease :app:bundleFullRelease
-# F-Droid flavor (no trademarked platform logos — original glyph
-# badges; no AI-generated block images — original GPL vector scenes):
+
+# F-Droid flavor (builds standalone from this repository):
 gradle :app:assembleFdroidRelease
-# Note: full/core use local-only images (platform logos + AI block
-# images, git-ignored, never published); fdroid builds standalone
-# from the public source.
-# APK: app/build/outputs/apk/release/app-release.apk
-# Signing secrets are read from ../private/signing.properties (outside the
-# project) or FYS_KEYSTORE / FYS_KEYSTORE_PASSWORD / FYS_KEY_ALIAS /
-# FYS_KEY_PASSWORD environment variables. Never commit them.
+
+# Full flavor (needs the local-only image assets, see above):
+gradle :app:assembleFullRelease :app:bundleFullRelease
 ```
 
-لا توجد تبعيات خارجية في وقت التشغيل (Kotlin + Android framework فقط)؛
-JUnit للاختبارات فقط.
+There are no runtime dependencies beyond the Kotlin standard library and the
+Android framework; JUnit is used for tests only.
 
-## الصلاحيات ولماذا
+Signing secrets, when present, are read from outside the repository
+(`../private/signing.properties` or the `FYS_KEYSTORE`,
+`FYS_KEYSTORE_PASSWORD`, `FYS_KEY_ALIAS`, and `FYS_KEY_PASSWORD` environment
+variables) and must never be committed. Without them the build is unsigned,
+so F-Droid can sign with its own key.
 
-- **إمكانية الوصول (يُفعّل يدويًا):** كشف الريلز/الشورتس والكلمات المحظورة
-  في تطبيقات محددة فقط. النص يُفحص في الذاكرة مقابل hashes ويُنسى فورًا؛
-  لا يُحفظ ولا يُرسل أي محتوى شاشة.
-- **مسؤول الجهاز (اختياري):** احتكاك إضافي ضد الإيقاف السريع.
-- **ACCESS_NETWORK_STATE:** قراءة حالة Private DNS لعرضها فقط.
-- لا إذن INTERNET، لا VPN محلي، لا إعلانات، لا تحليلات.
+> Note: binary files (`gradle/wrapper/gradle-wrapper.jar` and the fastlane
+> icon/screenshot PNGs) are not yet uploaded to this repository. Generate the
+> wrapper with `gradle wrapper --gradle-version 8.7`, or use a system
+> Gradle 8.7 as in the instructions above.
 
-## المراحل القادمة
+## Permissions and why they are needed
 
-1. كشف صور/فيديو على الجهاز + تغبيش/حظر داخل التطبيقات الاجتماعية.
-2. Device Owner للوضع الصارم على مستوى النظام (منع الحذف/الوضع الآمن/تغيير الوقت).
-3. شريك محاسبة اختياري، تقارير محفزات، جدولة تشديد ليلي.
-4. نسخ احتياطي مشفر، بصمة لقفل التطبيق، تحديث قواعد الكشف.
+- **Accessibility service (enabled manually by the user):** detects
+  Reels/Shorts entry and blocked keywords in specific apps, guards strict
+  mode against tampering, and automates the one-time Private DNS setup.
+  Screen text is checked in memory against hashes and immediately forgotten;
+  no screen content is stored or sent anywhere.
+- **Device Admin (optional):** extra friction against quickly disabling
+  protection during strict mode.
+- **Display over other apps / Usage access (optional, user-granted):**
+  App Guard overlay for user-selected risky apps and on-device usage
+  insights.
+- **Do Not Disturb policy access (optional):** silences notifications during
+  focus/night profiles and restores the previous setting afterwards.
+- **ACCESS_NETWORK_STATE:** reads Private DNS status to display it.
+- **No INTERNET permission**, no local VPN, no ads, no analytics.
 
+## Roadmap
 
-## 0.1.4 — قائمة جانبية منظمة | Organized side drawer
+1. On-device image/video detection with blurring/blocking in social apps.
+2. Device Owner strict mode (uninstall/Safe Mode/time-change resistance).
+3. Optional accountability partner, trigger reports, scheduled night
+   tightening.
+4. Encrypted backup, biometric app lock, detection-rule updates.
 
-- **قائمة جانبية** (زر ☰ في الأعلى أو سحب من حافة البداية، تعمل مع RTL):
-  ترويسة باسم التطبيق وأيام التعافي وحالة الحماية، وأقسام مجمعة:
-  الرئيسية، الحماية (الملفات، الريلز/الشورتس، الكلمات والمواقع،
-  التطبيقات الخطرة، الحماية الليلية)، التركيز (جلسة تركيز، الوضع
-  الصارم)، التعافي (المهام، التقدم والشهادات، لماذا بدأت؟، رغبة الآن)،
-  الإعدادات (المظهر، اللغة، شاشة الحظر، القفل والتمويه، الأذونات،
-  الخصوصية والمساعدة، حول).
-- كل مجموعة إعدادات/حماية تفتح **شاشة نظيفة مستقلة** بزر رجوع؛ لم تعد
-  الإعدادات قائمة طويلة مزدحمة، ولم تُحذف أي ميزة.
-- اختيار لغة القوائم والتنقل (عربية/إنجليزية/إسبانية/النظام)؛ المحتوى
-  الديني يبقى بالعربية مع مصادره.
-- شريط التنقل السفلي باقٍ للشاشات الخمس الرئيسية.
+## License
 
-## 0.1.3 — ملفات الحماية والتركيز | Profiles & focus
-
-- **ملفات حماية:** دائمًا / الليل / دراسة-تركيز / مخصص، لكل ملف جدول يومي
-  وحد يومي للتطبيقات الخطرة ومفاتيح مستقلة (تطبيقات/مواقع/كلمات/ريلز/كتم إشعارات).
-- **جلسة تركيز (بومودورو)** مع «استراحة قصيرة» تخفف الجلسة فقط.
-- **رؤى الاستخدام:** وقت الشاشة ومرات فتح التطبيقات من بيانات الاستخدام على الجهاز.
-- **كتم الإشعارات** عبر عدم الإزعاج (بدون مستمع إشعارات).
-- **طرق فتح الوضع الصارم:** المؤقت فقط / الرقم السري / نص طويل / كود صديق /
-  رمز QR لصديق (المسح بالكاميرا لاحقًا، الإدخال اليدوي يعمل).
-
-## الترخيص والنشر | License & distribution
-
-Find Your Self is free software under **GPL-3.0-or-later** (see LICENSE).
-Planned free distribution via **F-Droid** (open source) so the
-Accessibility version installs from a store instead of an
-internet-sideloaded APK. The `fdroid` flavor excludes trademarked
-platform logos (original glyph badges instead) and the AI-generated
-block-screen images (original GPL-3.0-or-later vector scenes in
-`app/src/fdroid/res/drawable/block_*.xml`, same picker choices and
-default); the direct `full` build keeps Fahed's chosen images
-locally. See store/ASSET-AUDIT.md.
-Store drafts (privacy policy, listings ar/en/es, fdroiddata YAML,
-Galaxy/AppGallery checklist) live in `store/` and `fastlane/`.
-Source: https://github.com/fahed4494/Find-your-self-
-Privacy policy: PRIVACY.md in this repository.
-Note: binary files (gradle/wrapper/gradle-wrapper.jar and the
-fastlane icon/screenshots PNGs) are not yet in this repository;
-generate the wrapper with `gradle wrapper --gradle-version 8.7`
-or use a system Gradle 8.7 as in the build instructions above.
+Find Your Self is free software under **GPL-3.0-or-later**; see
+[LICENSE](LICENSE). Store and F-Droid drafts (privacy policy, listings in
+Arabic/English/Spanish, fdroiddata metadata) live in `store/` and
+`fastlane/`. See `store/ASSET-AUDIT.md` for the asset-licensing audit.
