@@ -8,12 +8,14 @@ import android.graphics.RectF
 import android.view.View
 
 /**
- * Appearance styles. Default is the rich emerald-glass design; the other
- * styles from the design board are optional and switchable in settings.
+ * Appearance styles. Default is near-black (StopScroll/Sociallite-style:
+ * black background, black glass cards, emerald/gold accents only); the
+ * rich emerald-glass and other styles are optional in settings.
  * A style sets the base palette (dark/light), ambient glow/pattern
  * intensity, and a suggested accent the user can still override.
  */
 object AppearanceStyle {
+    const val NEAR_BLACK = "near_black"
     const val EMERALD_GLASS = "emerald_glass"
     const val WHITE_GOLD = "white_gold"
     const val NIGHT_CRESCENT = "night_crescent"
@@ -36,6 +38,10 @@ object AppearanceStyle {
     )
 
     val ALL = listOf(
+        Style(NEAR_BLACK, "أسود", true,
+            0xFF050807.toInt(), 0xFF0D100E.toInt(), 0xFFF5F7F5.toInt(),
+            0xFF9AA39D.toInt(), 0xFF222825.toInt(), 0xFF10B981.toInt(),
+            0xFFB8860B.toInt(), 18),
         Style(EMERALD_GLASS, "زمردي زجاجي", true,
             0xFF07120E.toInt(), 0xFF10201A.toInt(), 0xFFF2F7F3.toInt(),
             0xFF9DB8AB.toInt(), 0xFF1E3A2E.toInt(), 0xFF10B981.toInt(),

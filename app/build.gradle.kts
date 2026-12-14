@@ -22,8 +22,8 @@ android {
         applicationId = "com.findyourself.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1005
-        versionName = "0.1.4"
+        versionCode = 1006
+        versionName = "0.1.5"
     }
 
     // Two flavors, same applicationId so Full Shield upgrades Core in
@@ -35,14 +35,14 @@ android {
         create("core") {
             dimension = "shield"
             versionCode = 5
-            versionName = "0.1.4-core"
+            versionName = "0.1.5-core"
             buildConfigField("boolean", "FULL_SHIELD", "false")
             buildConfigField("boolean", "USE_PLATFORM_LOGOS", "true")
         }
         create("full") {
             dimension = "shield"
-            versionCode = 1005
-            versionName = "0.1.4"
+            versionCode = 1006
+            versionName = "0.1.5"
             buildConfigField("boolean", "FULL_SHIELD", "true")
             buildConfigField("boolean", "USE_PLATFORM_LOGOS", "true")
         }
@@ -54,8 +54,8 @@ android {
         // APK are fully free/libre. F-Droid signs with its own key.
         create("fdroid") {
             dimension = "shield"
-            versionCode = 1005
-            versionName = "0.1.4"
+            versionCode = 1006
+            versionName = "0.1.5"
             buildConfigField("boolean", "FULL_SHIELD", "true")
             buildConfigField("boolean", "USE_PLATFORM_LOGOS", "false")
         }

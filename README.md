@@ -16,7 +16,7 @@ The app appears under its real name, **Find Your Self**, by default. An
 optional launcher disguise (Calculator / Private / Notes / Files) can be
 enabled from Settings; it is off by default.
 
-## Features (0.1.4)
+## Features (0.1.5)
 
 - **Organized side drawer:** a hamburger button and edge-swipe open an
   RTL-aware drawer (right side in Arabic, left in English/Spanish) with a
@@ -72,7 +72,9 @@ enabled from Settings; it is off by default.
   uninstall the app or change its permissions while strict mode is active.
   Basic Device Admin support is included.
 - **Optional PIN app lock** and optional launcher disguise.
-- **Appearance:** rich emerald-glass design by default, with optional styles
+- **Appearance:** near-black design by default (black background and
+  black glass cards with emerald/gold accents), with optional styles
+  including rich emerald-glass
   (white/gold, night/crescent, black/neon, Islamic arch, clean analytics),
   black/dark or white/light themes, and selectable accent colors.
 - **Languages:** Arabic, English, and Spanish for menus and navigation

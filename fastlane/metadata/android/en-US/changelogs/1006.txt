@@ -1,0 +1,1 @@
+Near-black is now the default look: black background and black glass cards with emerald/gold accents. Other styles remain optional.

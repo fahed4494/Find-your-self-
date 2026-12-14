@@ -124,13 +124,13 @@ class Store(context: Context) {
         set(v) = prefs.edit().putString(KEY_DISGUISE, v).apply()
 
     var appearanceStyle: String
-        get() = prefs.getString(KEY_APPEARANCE_STYLE, AppearanceStyle.EMERALD_GLASS)
-            ?: AppearanceStyle.EMERALD_GLASS
+        get() = prefs.getString(KEY_APPEARANCE_STYLE, AppearanceStyle.NEAR_BLACK)
+            ?: AppearanceStyle.NEAR_BLACK
         set(v) = prefs.edit().putString(KEY_APPEARANCE_STYLE, v).apply()
 
     // ---- Theme + block-screen image ----
     var themeMode: String
-        get() = prefs.getString(KEY_THEME_MODE, Ui.THEME_SYSTEM) ?: Ui.THEME_SYSTEM
+        get() = prefs.getString(KEY_THEME_MODE, Ui.THEME_DARK) ?: Ui.THEME_DARK
         set(v) = prefs.edit().putString(KEY_THEME_MODE, v).apply()
 
     /** emerald (default) | dawn | night | white_gold | custom */
@@ -317,7 +317,7 @@ class Store(context: Context) {
             .joinToString("") { "%02x".format(it) }
 
     companion object {
-        const val DEFAULT_ACCENT: Int = 0xFF0E7C6B.toInt()
+        const val DEFAULT_ACCENT: Int = 0xFF10B981.toInt()
         private const val KEY_STREAK_START = "streak_start_ms"
         private const val KEY_LANGUAGE = "language"
         private const val KEY_TOTAL_CLEAN = "total_clean_days"

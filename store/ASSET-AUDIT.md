@@ -38,7 +38,16 @@ Updated 2026-12-14: the AI-generated block-screen image blocker is
   `fdroid` flavor sets USE_PLATFORM_LOGOS=false, draws original glyph
   badges, and does not package the logo files at all (verified in the
   built APK). Already excluded via `.gitignore`; keep a local copy.
-- Launcher/disguise icons: original vector drawables in res/drawable.
+- Launcher icon (0.1.5): Fahed supplied the exact white
+  hands/fists-breaking-a-white-chain-on-black image and instructed
+  it be used. It is used in the direct `full`/`core` build
+  (`app/src/full/res/drawable-nodpi/ic_fg_hands.png`, git-ignored
+  with the rest of drawable-nodpi, never published) and as the
+  fastlane listing icon locally. ⚠️ Its original licensing is
+  unverified, so the `fdroid` flavor keeps the original GPL vector
+  launcher icon and the supplied image must NOT be submitted to
+  F-Droid unless a free licence for it is confirmed.
+- Disguise icons: original vector drawables in res/drawable.
 - Fonts: system fonts only. Sounds: none.
 - Note: fastlane screenshot 1 (ar/en/es) depicts the full build's
   platform logos in the UI. It contains no AI block-screen image,

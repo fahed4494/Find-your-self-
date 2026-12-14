@@ -40,9 +40,9 @@ object Ui {
      * [styleKey] picks the appearance style palette. The style's own
      * dark/light nature wins for its palette so previews match reality,
      * while mode remains the user's black/white preference for the
-     * default emerald-glass family.
+     * optional emerald-glass family.
      */
-    fun applyTheme(context: Context, mode: String, styleKey: String = AppearanceStyle.EMERALD_GLASS) {
+    fun applyTheme(context: Context, mode: String, styleKey: String = AppearanceStyle.NEAR_BLACK) {
         style = AppearanceStyle.byKey(styleKey)
         val systemDark = (context.resources.configuration.uiMode and
             Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES

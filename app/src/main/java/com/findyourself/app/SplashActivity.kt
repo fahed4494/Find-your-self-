@@ -25,7 +25,7 @@ import kotlin.math.min
 import kotlin.math.sin
 
 /**
- * Animated loading screen shown on entry: emerald-glass ambient
+ * Animated loading screen shown on entry: near-black ambient
  * background, a drawing logo ring with a shield, the app name and a
  * slim progress bar. It lasts about 1.2s (initialisation time), never
  * an artificial long delay, then fades into onboarding/home.

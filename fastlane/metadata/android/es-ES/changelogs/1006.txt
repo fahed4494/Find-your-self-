@@ -1,0 +1,1 @@
+El aspecto predeterminado ahora es casi negro: fondo negro y tarjetas negras con acentos esmeralda/dorados. Otros estilos siguen siendo opcionales.
