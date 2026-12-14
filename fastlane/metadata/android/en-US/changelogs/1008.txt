@@ -1,0 +1,1 @@
+Keyword blocking is now search-only: a pornographic term entered in a browser address bar or an app search field is blocked immediately, before results can appear. Typing in chats, messages, and comments never triggers the block screen, and normal search stays available.

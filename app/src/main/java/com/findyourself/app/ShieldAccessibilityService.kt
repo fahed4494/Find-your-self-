@@ -20,10 +20,12 @@ import android.widget.Toast
  * against hashes and discarded; nothing recorded or transmitted):
  *  - Tapping a Reels/Shorts entry, or a Reels/Shorts player surface in
  *    Instagram/Facebook/YouTube; TikTok's short-video feed.
- *  - Blocked keywords visible or typed in browsers/Telegram/social/search
- *    (normal search stays available; only blocked terms trigger).
- *    Matching is on visible content, so misleadingly-named Telegram
- *    bots/groups/channels are still caught.
+ *  - Blocked pornographic terms entered in an identifiable search or
+ *    browser address field (see [SearchContext]), blocked immediately
+ *    before results/site names/images can appear. Normal search stays
+ *    available. Typing in chats, DMs, comments, or any normal composer
+ *    never triggers, and ordinary visible chat/feed text is not scanned:
+ *    the shield does not monitor words everywhere.
  *  - Strict-mode tamper guard: while strict mode is active, system
  *    screens that would uninstall/deactivate/disable Find Your Self are
  *    blocked. Other apps install/delete normally.
@@ -87,10 +89,7 @@ class ShieldAccessibilityService : AccessibilityService() {
             }
             AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED -> {
                 if (Profiles.effective(store).blockKeywords) {
-                    val typed = event.text.joinToString(" ")
-                    if (typed.isNotBlank() &&
-                        Blocklist.textContainsBlocked(typed, store.personalHashes)
-                    ) block()
+                    checkSearchFieldText(pkg, event)
                 }
             }
             AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED,
@@ -103,6 +102,95 @@ class ShieldAccessibilityService : AccessibilityService() {
     }
 
     // ---------- Shield detection ----------
+
+    /**
+     * Keyword check for a text-change event. Only an identifiable
+     * search/address field is checked (see [SearchContext]); chat,
+     * DM, comment, and other composer typing is ignored entirely.
+     * Without a source node the field cannot be identified as search,
+     * so nothing is blocked.
+     */
+    private fun checkSearchFieldText(pkg: String, event: AccessibilityEvent) {
+        val source = event.source ?: return
+        try {
+            if (!SearchContext.isSearchContext(fieldOf(pkg, source))) return
+            val typed = (event.text.joinToString(" ") + " " +
+                (source.text?.toString() ?: "")).trim()
+            if (typed.isNotBlank() &&
+                (Blocklist.textContainsBlocked(typed, store.personalHashes) ||
+                    Blocklist.textContainsBlocked(
+                        SearchContext.percentDecode(typed), store.personalHashes
+                    ))
+            ) block()
+        } finally {
+            source.recycle()
+        }
+    }
+
+    private fun fieldOf(pkg: String, node: AccessibilityNodeInfo) =
+        SearchContext.Field(
+            packageName = pkg,
+            hintText = node.hintText?.toString(),
+            contentDescription = node.contentDescription?.toString(),
+            viewIdResourceName = node.viewIdResourceName,
+            className = node.className?.toString(),
+            isEditable = node.isEditable
+        )
+
+    /**
+     * On window changes, check only identifiable search/address
+     * fields themselves (browser omnibox, Google Search box, or an
+     * in-app search field still showing the query on a results
+     * screen), so a submitted pornographic query, a porn-site URL,
+     * or an image-search URL for a blocked term (tbm=isch, udm=2,
+     * /images/search, ...) is caught as early as Accessibility
+     * allows — including tapping Images after a blocked search.
+     * Page, feed, and chat text is never scanned for keywords; the
+     * filtered Private DNS / SafeSearch layer covers site loading.
+     */
+    private fun checkSearchFieldsInWindow(pkg: String, root: AccessibilityNodeInfo) {
+        if (pkg !in SearchContext.SEARCHABLE_PACKAGES) return
+        if (searchFieldContainsBlocked(pkg, root, depth = 0)) block()
+    }
+
+    private fun searchFieldContainsBlocked(
+        pkg: String,
+        node: AccessibilityNodeInfo,
+        depth: Int
+    ): Boolean {
+        if (depth > MAX_DEPTH) return false
+        if (SearchContext.isSearchContext(fieldOf(pkg, node))) {
+            val text = node.text?.toString().orEmpty()
+            if (text.isNotBlank()) {
+                val candidates = listOfNotNull(
+                    text,
+                    SearchContext.percentDecode(text),
+                    // Image-search URL: check its decoded query even
+                    // when the term is percent-encoded in the address.
+                    if (SearchContext.isBrowserOrGoogleSearch(pkg)) {
+                        SearchContext.imageSearchQuery(text)
+                    } else null,
+                    if (SearchContext.isBrowserOrGoogleSearch(pkg)) {
+                        SearchContext.extractQueryParameter(text)
+                    } else null
+                )
+                if (candidates.any {
+                        Blocklist.textContainsBlocked(it, store.personalHashes)
+                    }
+                ) return true
+            }
+        }
+        for (i in 0 until node.childCount) {
+            val child = node.getChild(i) ?: continue
+            try {
+                if (searchFieldContainsBlocked(pkg, child, depth + 1)) return true
+            } finally {
+                child.recycle()
+            }
+        }
+        return false
+    }
+
     private fun isReelsEntry(pkg: String, event: AccessibilityEvent): Boolean {
         if (pkg !in REELS_PACKAGES) return false
         val label = (event.text.joinToString(" ") + " " +
@@ -128,19 +216,18 @@ class ShieldAccessibilityService : AccessibilityService() {
                 block()
                 return
             }
-            val texts = mutableListOf<String>()
+            // No general visible-text keyword scan: chat/feed/page text
+            // is not monitored. View ids are collected only to spot a
+            // Reels/Shorts player surface.
             val viewIds = mutableListOf<String>()
-            collect(root, texts, viewIds, depth = 0)
+            collectViewIds(root, viewIds, depth = 0)
 
             if (eff.blockReels && pkg in REELS_PACKAGES && looksLikeReelsPlayer(viewIds)) {
                 block()
                 return
             }
-            if (eff.blockKeywords && texts.isNotEmpty()) {
-                val joined = texts.joinToString("\n")
-                if (Blocklist.textContainsBlocked(joined, store.personalHashes)) {
-                    block()
-                }
+            if (eff.blockKeywords) {
+                checkSearchFieldsInWindow(pkg, root)
             }
         } finally {
             root.recycle()
@@ -150,6 +237,23 @@ class ShieldAccessibilityService : AccessibilityService() {
     private fun looksLikeReelsPlayer(viewIds: List<String>): Boolean {
         val joined = viewIds.joinToString(" ").lowercase()
         return REELS_VIEW_ID_HINTS.any { it in joined }
+    }
+
+    private fun collectViewIds(
+        node: AccessibilityNodeInfo,
+        viewIds: MutableList<String>,
+        depth: Int
+    ) {
+        if (depth > MAX_DEPTH || viewIds.size > MAX_TEXTS) return
+        node.viewIdResourceName?.let { viewIds.add(it) }
+        for (i in 0 until node.childCount) {
+            val child = node.getChild(i) ?: continue
+            try {
+                collectViewIds(child, viewIds, depth + 1)
+            } finally {
+                child.recycle()
+            }
+        }
     }
 
     private fun collect(
@@ -460,6 +564,10 @@ class ShieldAccessibilityService : AccessibilityService() {
             "com.android.packageinstaller", "com.google.android.packageinstaller",
             "com.samsung.android.packageinstaller"
         )
+        // WhatsApp is deliberately absent: chat typing is never
+        // keyword-checked. Discord/Snapchat remain only so focus
+        // sessions / daily limits can block the app as a whole;
+        // SearchContext excludes them from keyword checks.
         private val WATCHED_PACKAGES = REELS_PACKAGES + setOf(
             "com.android.chrome", "org.mozilla.firefox", "com.brave.browser",
             "com.microsoft.emmx", "com.sec.android.app.sbrowser",
@@ -467,8 +575,7 @@ class ShieldAccessibilityService : AccessibilityService() {
             "com.google.android.googlequicksearchbox",
             "org.telegram.messenger", "org.telegram.plus", "tw.nekomimi.nekogram",
             "com.twitter.android", "com.reddit.frontpage",
-            "com.discord", "com.snapchat.android", "com.pinterest",
-            "com.whatsapp"
+            "com.discord", "com.snapchat.android", "com.pinterest"
         )
     }
 }

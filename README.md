@@ -16,7 +16,7 @@ The app appears under its real name, **Find Your Self**, by default. An
 optional launcher disguise (Calculator / Private / Notes / Files) can be
 enabled from Settings; it is off by default.
 
-## Features (0.1.6)
+## Features (0.1.7)
 
 - **Organized side drawer:** a hamburger button and edge-swipe open an
   RTL-aware drawer (right side in Arabic, left in English/Spanish) with a
@@ -51,11 +51,14 @@ enabled from Settings; it is off by default.
   service — no copying or pasting a hostname. Internet speed is unaffected
   and no VPN icon appears.
 - **Accessibility shield:** detects entry into Reels/Shorts (including
-  Facebook Reels), TikTok feeds, and blocked keywords in browsers, Telegram,
-  and social apps. Matching uses visible content, so it works even when a
-  bot/group/channel name is misleading. The block screen is shown and the app
-  navigates back. Normal search stays available; only pornographic keywords,
-  results, and sites are blocked.
+  Facebook Reels) and TikTok feeds, and blocks a pornographic term the
+  moment it is entered in a browser address bar or an identifiable app
+  search field (YouTube, Instagram, Facebook, TikTok, X, Reddit,
+  Pinterest, Telegram search, Google Search) — before results, site
+  names, or site images can appear. Typing in chats, DMs, comments, or
+  any normal composer never triggers the block screen, and ordinary
+  visible chat/feed text is not scanned. Normal search stays available;
+  only pornographic search terms and sites are blocked.
 - **Protection profiles:** Always / Night / Study-Focus / Custom, each with a
   daily schedule, a daily limit for risky apps, and independent toggles for
   apps, websites, keywords, Reels/Shorts, and notification silencing.
@@ -95,11 +98,11 @@ enabled from Settings; it is off by default.
   later **Device Owner** phase (usually requiring a reset or special
   provisioning), and even then recovery factory reset may remain possible on
   many devices.
-- Reels/keyword detection depends on the current interfaces of other apps
+- Reels/search-field detection depends on the current interfaces of other apps
   and may need rule updates when they change. Detection is conservative to
   avoid breaking normal use.
 - An external VPN may override filtered Private DNS with its own DNS; the
-  keyword/Reels/Telegram shield keeps working.
+  search/Reels shield keeps working.
 - On-device image/video detection and blurring inside social apps are not
   included yet (planned; Accessibility screenshots require Android 11+).
 - No server, no tracking, and not even the INTERNET permission: all checking

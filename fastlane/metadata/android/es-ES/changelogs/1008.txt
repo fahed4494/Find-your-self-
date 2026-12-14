@@ -1,0 +1,1 @@
+El bloqueo de palabras ahora es solo en búsquedas: un término pornográfico escrito en la barra de direcciones del navegador o en el buscador de una app se bloquea de inmediato, antes de que aparezcan resultados. Escribir en chats, mensajes y comentarios nunca activa la pantalla de bloqueo, y la búsqueda normal sigue disponible.
