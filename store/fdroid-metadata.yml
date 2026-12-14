@@ -17,7 +17,7 @@ Repo: https://github.com/fahed4494/Find-your-self-
 Builds:
   - versionName: 0.1.4
     versionCode: 1005
-    commit: TODO_TAG_OR_COMMIT
+    commit: 16c0186ace6b30ef44122db875dac77be19bebb9
     subdir: app
     gradle:
       - fdroid
