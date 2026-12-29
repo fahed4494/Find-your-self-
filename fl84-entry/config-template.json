@@ -179,9 +179,8 @@
           80
         ],
         "outbound": "serverlist-local",
-        "override_address": "127.0.0.1",
-        "override_port": 18081,
-        "bind_interface": "lo"
+        "override_address": "172.19.0.1",
+        "override_port": 18081
       },
       {
         "package_name": [
